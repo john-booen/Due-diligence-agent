@@ -1,0 +1,96 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>尽调工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=DM+Serif+Display&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="kicker">Due Diligence Workspace</p>
+          <h1>一级市场尽调工作台</h1>
+        </div>
+        <div class="status-chip" id="runStatus">状态：待分析</div>
+      </header>
+
+      <section class="upload-card card">
+        <div class="upload-head">
+          <h2>资料上传</h2>
+          <div class="actions">
+            <label class="btn btn-ghost" for="fileInput">选择文件</label>
+            <input id="fileInput" type="file" multiple hidden />
+            <div class="depth-control">
+              <label for="reportDepthSelect">报告深度</label>
+              <select id="reportDepthSelect">
+                <option value="standard">标准版</option>
+                <option value="deep" selected>深度版</option>
+                <option value="ic">投委会版</option>
+              </select>
+            </div>
+            <button id="startAnalyzeBtn" class="btn btn-primary">开始分析</button>
+            <button id="resetProjectBtn" class="btn btn-danger">重置项目</button>
+          </div>
+        </div>
+        <p class="hint">支持 PDF / Word / PPT / 表格 / 图片 / 音频 / 视频。上传错误可在下方列表删除。</p>
+        <div id="fileList" class="file-list empty">暂无上传文件</div>
+      </section>
+
+      <section class="card progress-card">
+        <div class="panel-title">
+          <h2>分析进度</h2>
+          <span id="progressLabel" class="preview-tag">0% | 待开始</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressBarFill" class="progress-fill"></div>
+        </div>
+        <div id="reasoningList" class="reasoning-list">
+          <p class="placeholder">点击“开始分析”后，这里会显示推理过程和阶段日志。</p>
+        </div>
+      </section>
+
+      <main class="workspace">
+        <aside class="timeline card">
+          <div class="panel-title">
+            <h2>版本时间线</h2>
+          </div>
+          <ul id="timelineList" class="timeline-list"></ul>
+        </aside>
+
+        <section class="report card">
+          <div class="panel-title">
+            <h2>报告预览</h2>
+            <span id="previewTag" class="preview-tag">未生成版本</span>
+          </div>
+          <article id="reportPreview" class="report-preview">
+            <p class="placeholder">分析完成后，这里会显示报告内容。</p>
+          </article>
+        </section>
+      </main>
+
+      <section class="editor card">
+        <div class="panel-title">
+          <h2>进一步修改</h2>
+        </div>
+        <textarea
+          id="feedbackInput"
+          placeholder="输入你的修改意见，例如：补充财务指标解释、加强竞争对手对比。"
+        ></textarea>
+        <div class="editor-actions">
+          <button id="applyFeedbackBtn" class="btn btn-ghost">根据意见继续分析</button>
+          <button id="completeBtn" class="btn btn-primary">完成并下载 DOCX 报告</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
